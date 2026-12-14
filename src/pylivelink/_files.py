@@ -24,6 +24,14 @@ def as_content(data: bytes) -> Content:
         return data
 
 
+def _file_content(path: Path) -> Content:
+    """A file's contents. A script saved on Windows loses the carriage returns R cannot parse."""
+    content = as_content(path.read_bytes())
+    if isinstance(content, str) and path.suffix.lower() in (".py", ".r"):
+        return content.replace("\r\n", "\n")
+    return content
+
+
 def read_script(code: str | os.PathLike[str], filename: str | None, default: str) -> dict[str, str]:
     """One script, given as code or as the path of a file that holds it."""
     if isinstance(code, str):
@@ -32,7 +40,7 @@ def read_script(code: str | os.PathLike[str], filename: str | None, default: str
             return {_checked_name(default if filename is None else filename): code}
     else:
         path = Path(code)
-    content = as_content(path.read_bytes())
+    content = _file_content(path)
     if isinstance(content, bytes):
         raise ValueError(f"{path} is not UTF-8 text; put it in a project next to the code")
     return {_checked_name(path.name if filename is None else filename): content}
@@ -89,4 +97,4 @@ def _from_paths(
     outside = [str(path) for path in paths if not path.is_relative_to(base)]
     if outside:
         raise ValueError(f"not under {base}: {', '.join(outside)}")
-    return {path.relative_to(base).as_posix(): as_content(path.read_bytes()) for path in paths}
+    return {path.relative_to(base).as_posix(): _file_content(path) for path in paths}

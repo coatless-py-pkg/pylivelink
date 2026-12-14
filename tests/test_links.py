@@ -86,6 +86,16 @@ def test_code_can_come_from_a_file(tmp_path: Path):
     assert ll.pyodide_repl_link(script, filename="main.py").files == ("main.py",)
 
 
+def test_a_script_saved_on_windows_gets_plain_line_endings(tmp_path: Path):
+    (tmp_path / "main.R").write_bytes(b"x <- 1\r\nx\r\n")
+    (tmp_path / "a.csv").write_bytes(b"x\r\n1\r\n")
+    script = {"name": "main.R", "path": "/home/web_user/main.R", "text": "x <- 1\nx\n"}
+    data = {"name": "a.csv", "path": "/home/web_user/a.csv", "text": "x\r\n1\r\n"}
+    assert packed(ll.webr_repl_link(tmp_path / "main.R").url)[0] == [script]
+    project = ll.webr_repl_project([tmp_path / "main.R", tmp_path / "a.csv"])
+    assert packed(project.url)[0] == [script, data]
+
+
 def test_a_mistyped_file_name_is_not_shared_as_code():
     with pytest.raises(FileNotFoundError, match="analysys.py"):
         ll.pyodide_repl_link("analysys.py")
