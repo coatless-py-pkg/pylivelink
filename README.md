@@ -1,0 +1,79 @@
+# pylivelink
+
+Turn Python, R or Shiny code into a link that opens and runs it in the browser. The
+person you send it to has nothing to install.
+
+The code is inside the link, after the `#`, which browsers do not send to a server. This
+is the Python companion of the R package
+[livelink](https://r-pkg.thecoatlessprofessor.com/livelink/), and each reads the links
+the other makes.
+
+## Python code
+
+```python
+import pylivelink as ll
+
+link = ll.pyodide_repl_link("print('Hello from Python')", autorun=True)
+print(link)
+```
+
+The link opens an empty [pyodidarian](https://coatless-wasm.github.io/pyodidarian/) page
+with your code in the editor. Pass the path of a script in place of the code to share a
+file:
+
+```python
+ll.pyodide_repl_link("analysis.py")
+```
+
+Packages that come with Pyodide, such as numpy and pandas, install when the code imports
+them. Name any other package from PyPI:
+
+```python
+ll.pyodide_repl_link("import cowsay\ncowsay.cow('Moo')", packages="cowsay")
+```
+
+A project puts several files in one link:
+
+```python
+ll.pyodide_repl_project(["main.py", "helpers.py", "data/cars.csv"])
+ll.pyodide_repl_project({"main.py": "import helpers", "helpers.py": "x = 1"})
+```
+
+`base_url` opens the link in a pyodidarian site of your own, next to the files and
+packages that site already has.
+
+## R code and Shiny apps
+
+```python
+ll.webr_repl_link("plot(1:10)", autorun=True)
+ll.shinylive_py_link("app.py", mode="app")
+ll.shinylive_r_link("app.R")
+ll.shinylive_project(["app.py", "helpers.py"], engine="python")
+```
+
+## Links in a notebook
+
+A link shows as clickable text when it is the last value of a Jupyter or Quarto cell.
+
+## Reading a link
+
+`decode_link()` reads any of these links, and the ones the Share buttons make. It
+fetches nothing and runs nothing.
+
+```python
+decoded = ll.decode_link(url)
+decoded.files  # {"main.py": "import helpers", ...}
+decoded.packages  # ("cowsay",)
+decoded.write("from-link")
+```
+
+`write()` refuses a file name that would land outside the folder.
+
+## Link length
+
+Everything is in the address, so a longer script makes a longer link. Some chat and mail
+apps cut long links. Host a large data file and read it from your code instead.
+
+## License
+
+AGPL-3.0-or-later
