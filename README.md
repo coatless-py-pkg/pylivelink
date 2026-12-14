@@ -8,6 +8,12 @@ is the Python companion of the R package
 [livelink](https://r-pkg.thecoatlessprofessor.com/livelink/), and each reads the links
 the other makes.
 
+## Installation
+
+```sh
+pip install git+https://github.com/coatless-py-pkg/pylivelink
+```
+
 ## Python code
 
 ```python
