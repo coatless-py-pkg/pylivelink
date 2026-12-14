@@ -25,7 +25,7 @@ def as_content(data: bytes) -> Content:
 
 
 def _file_content(path: Path) -> Content:
-    """A file's contents. A script saved on Windows loses the carriage returns R cannot parse."""
+    """A file's contents. Scripts get plain line endings, so every computer makes the same link."""
     content = as_content(path.read_bytes())
     if isinstance(content, str) and path.suffix.lower() in (".py", ".r"):
         return content.replace("\r\n", "\n")
