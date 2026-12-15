@@ -125,6 +125,10 @@ def _show(link: Link, label: str | None = None) -> None:
     print(link.url if label is None else f"{label}\t{link.url}")
 
 
+def _count(n: int, unit: str) -> str:
+    return f"{n} {unit}" if n == 1 else f"{n} {unit}s"
+
+
 def _run(args: argparse.Namespace) -> None:
     opened: Link | None = None
     if args.command == "link":
@@ -162,9 +166,9 @@ def _run(args: argparse.Namespace) -> None:
         decoded = decode_link(args.url)
         for name, content in decoded.files.items():
             size = (
-                f"{len(content)} bytes"
+                _count(len(content), "byte")
                 if isinstance(content, bytes)
-                else f"{len(content.splitlines())} lines"
+                else _count(len(content.splitlines()), "line")
             )
             runs = ", runs when the link opens" if name in decoded.autorun else ""
             print(f"{name}, {size}{runs}")

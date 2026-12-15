@@ -82,6 +82,11 @@ def test_read_lists_what_a_link_holds_and_writes_it(tmp_path: Path, capsys):
     assert "main.py" in out
 
 
+def test_read_counts_one_line_and_one_byte(capsys):
+    link = ll.pyodide_repl_project({"one.py": "x = 1", "b.bin": b"\0"})
+    assert run(["read", link.url], capsys)[1] == "one.py, 1 line\nb.bin, 1 byte\n"
+
+
 def test_open_opens_the_link(tmp_path: Path, capsys, monkeypatch: pytest.MonkeyPatch):
     opened = []
     monkeypatch.setattr("webbrowser.open", opened.append)
