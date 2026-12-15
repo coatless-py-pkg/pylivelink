@@ -44,6 +44,10 @@ pair = ll.pyodide_repl_exercise(
 pair
 ```
 
+![](images/exercise-light.svg){.light-content fig-alt="One call, ll.pyodide_repl_exercise(task, answer, name=&quot;mean-price&quot;), makes two files with a link each: mean-price_exercise.py marked waits and mean-price_solution.py marked runs. Only the solution's link has ?run=true. The exercise opens without running. The solution opens and runs."}
+
+![](images/exercise-dark.svg){.dark-content fig-alt="One call, ll.pyodide_repl_exercise(task, answer, name=&quot;mean-price&quot;), makes two files with a link each: mean-price_exercise.py marked waits and mean-price_solution.py marked runs. Only the solution's link has ?run=true. The exercise opens without running. The solution opens and runs."}
+
 The files are named after `name`: `mean-price_exercise.py` and `mean-price_solution.py`.
 Either side can be a script on disk:
 
@@ -64,9 +68,13 @@ labs = ll.pyodide_repl_directory("week-1", pattern="lab_*.py")
 labs
 ```
 
+![](images/labs-light.svg){.light-content fig-alt="ll.pyodide_repl_directory(&quot;week-1&quot;, pattern=&quot;lab_*.py&quot;) reads the folder week-1. lab_1.py and lab_2.py each get a link. lab_3/ is not read because recursive is off. notes.py does not match the pattern."}
+
+![](images/labs-dark.svg){.dark-content fig-alt="ll.pyodide_repl_directory(&quot;week-1&quot;, pattern=&quot;lab_*.py&quot;) reads the folder week-1. lab_1.py and lab_2.py each get a link. lab_3/ is not read because recursive is off. notes.py does not match the pattern."}
+
 `pattern` picks the scripts, so `notes.py` stays out. `recursive=True` reads the folders inside
 too. To hand out a lab that has its own data, give its folder to `pyodide_repl_project()`
-instead, and the script and the data travel together. The student opens `main.py` and
+instead. The script and the data travel together. The student opens `main.py` and
 presses Run:
 
 ```{python}

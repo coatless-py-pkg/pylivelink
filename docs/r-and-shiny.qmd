@@ -1,11 +1,15 @@
 ---
 title: R and Shiny
-description: Links that open R code in webR, and Shiny apps in Shinylive.
+description: Links that open R code in webR and Shiny apps in Shinylive.
 ---
 
 pylivelink also makes the links its R companion,
 [livelink](https://r-pkg.thecoatlessprofessor.com/livelink/), makes, so a Python course can
 hand out an R example too.
+
+![](images/destinations-light.svg){.light-content fig-alt="Three rows. The four pyodide_repl functions open Python in pyodidarian. webr_repl_link() and webr_repl_project() open R in webR. shinylive_py_link(), shinylive_r_link() and shinylive_project() open a Shiny app in Shinylive. decode_link() reads all three back into their files. Nothing is fetched and nothing runs."}
+
+![](images/destinations-dark.svg){.dark-content fig-alt="Three rows. The four pyodide_repl functions open Python in pyodidarian. webr_repl_link() and webr_repl_project() open R in webR. shinylive_py_link(), shinylive_r_link() and shinylive_project() open a Shiny app in Shinylive. decode_link() reads all three back into their files. Nothing is fetched and nothing runs."}
 
 ## R in webR
 
@@ -17,7 +21,7 @@ import pylivelink as ll
 ll.webr_repl_link("plot(1:10)", autorun=True)
 ```
 
-`version` picks the webR release, such as `"v0.6.0"`, and `base_url` opens the link in a
+`version` picks the webR release, such as `"v0.6.0"`. `base_url` opens the link in a
 [webrarian](https://coatless-wasm.github.io/webrarian/) site instead.
 `webr_repl_project()` puts several files in one link. `autorun` can name the files to run:
 
@@ -34,7 +38,7 @@ raises an error. A webrarian site makes folders: name it in `base_url`.
 ## Shiny in Shinylive
 
 `shinylive_py_link()` and `shinylive_r_link()` open an app in
-[Shinylive](https://shinylive.io). `mode="editor"` shows the code next to the app, and
+[Shinylive](https://shinylive.io). `mode="editor"` shows the code next to the app.
 `mode="app"` shows the app alone:
 
 ```{python}
@@ -54,5 +58,5 @@ app = App(app_ui, server)
 ll.shinylive_py_link(app, mode="app")
 ```
 
-`shinylive_project()` sends an app of several files. One of them is `app.py`, or `app.R`
-with `engine="r"`.
+`shinylive_project()` sends an app of several files. One of them is `app.py`. With
+`engine="r"` it is `app.R`.

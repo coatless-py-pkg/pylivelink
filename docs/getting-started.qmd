@@ -56,13 +56,13 @@ the link, so a script saved on Windows makes the same link as one saved on a Mac
 ## Packages
 
 Packages that come with Pyodide, such as numpy, pandas and matplotlib, install when the code
-imports them. Name any other package, and the page installs it from PyPI before the code runs:
+imports them. Name any other package and the page installs it from PyPI before the code runs:
 
 ```{python}
 ll.pyodide_repl_link("import cowsay\ncowsay.cow('Moo')", packages="cowsay", autorun=True)
 ```
 
-A package needs a pure Python wheel, or a wheel built for Pyodide, to install in the browser.
+A package needs a pure Python wheel or a wheel built for Pyodide to install in the browser.
 
 ## Panels
 
@@ -72,6 +72,13 @@ The page has an editor, a terminal, a files panel, a plot panel and an environme
 ```{python}
 ll.pyodide_repl_link("print(2 + 2)", panels=["editor", "terminal"], autorun=True)
 ```
+
+Each option is a part of the address. Here is the cowsay link with two panels, split into
+its parts:
+
+![](images/anatomy-light.svg){.light-content fig-alt="The cowsay link split into its parts. The page address is base_url. The options panels=editor-terminal, packages=cowsay and run=true come from panels, packages and autorun. The part from #code= holds the code or a project's files. The page address and options go to the server, which sends back the same empty page for every link. The part after the # stays in the reader's browser and is never sent."}
+
+![](images/anatomy-dark.svg){.dark-content fig-alt="The cowsay link split into its parts. The page address is base_url. The options panels=editor-terminal, packages=cowsay and run=true come from panels, packages and autorun. The part from #code= holds the code or a project's files. The page address and options go to the server, which sends back the same empty page for every link. The part after the # stays in the reader's browser and is never sent."}
 
 ## From a terminal
 

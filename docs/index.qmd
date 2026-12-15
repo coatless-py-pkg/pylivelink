@@ -7,7 +7,7 @@ pylivelink turns Python code, a script or a folder of files into a link. The cod
 inside the link, after the `#`, the part of an address a browser never sends to a server.
 Whoever opens it gets your code in an editor, running in their own browser on
 [Pyodide](https://pyodide.org) in an empty [pyodidarian](https://coatless-wasm.github.io/pyodidarian/)
-page. They install nothing, and you upload nothing.
+page. They install nothing. You upload nothing.
 
 ```{python}
 import pylivelink as ll
@@ -17,6 +17,10 @@ ll.pyodide_repl_link("print('Hello from Python')", autorun=True)
 
 That link is real: open it and the code runs. Every link on this site was made by the code
 above it when the site was built.
+
+![](images/hero-light.svg){.light-content fig-alt="Three steps. You write Python: analysis.py prints the mean of four heights. ll.pyodide_repl_link makes a link for it with autorun=True. You get a link of 221 characters, with the part from #code= in gold. They get a live Python page: pyodidarian with the script in the editor and 160.25 in the terminal. The reader installs nothing. The code travels inside the link, so no server holds it."}
+
+![](images/hero-dark.svg){.dark-content fig-alt="Three steps. You write Python: analysis.py prints the mean of four heights. ll.pyodide_repl_link makes a link for it with autorun=True. You get a link of 221 characters, with the part from #code= in gold. They get a live Python page: pyodidarian with the script in the editor and 160.25 in the terminal. The reader installs nothing. The code travels inside the link, so no server holds it."}
 
 ## Install
 

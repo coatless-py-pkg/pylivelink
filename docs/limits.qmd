@@ -38,8 +38,12 @@ link = ll.pyodide_repl_project(["quakes.csv"])
 {"bytes on disk": Path("quakes.csv").stat().st_size, "characters in the link": len(str(link))}
 ```
 
-A few hundred rows is comfortable, and a few thousand still works. Past that the data wants
-a home of its own, and the code can fetch it.
+![](images/link-length-light.svg){.light-content fig-alt="A bar chart of link length in characters on one linear scale. A one-line script is 136, a 300-row CSV 3,970, a 1,000-row CSV 12,026, a 5,000-row CSV 55,974 and a 40,000-byte binary file 56,846. A dashed line marks a QR code's limit at 2,953. Only the bare script fits under it."}
+
+![](images/link-length-dark.svg){.dark-content fig-alt="A bar chart of link length in characters on one linear scale. A one-line script is 136, a 300-row CSV 3,970, a 1,000-row CSV 12,026, a 5,000-row CSV 55,974 and a 40,000-byte binary file 56,846. A dashed line marks a QR code's limit at 2,953. Only the bare script fits under it."}
+
+A few hundred rows is comfortable. A few thousand still works. Past that the data wants
+a home of its own that the code can fetch.
 
 ## Where a long link breaks
 
@@ -67,8 +71,8 @@ class will use and check that it opens with the files in place.
 
 A file whose bytes are not text, such as a picture, a `.parquet` file or a pickle, is
 already packed tight, so it does not compress. It also has to be rewritten into characters
-an address allows, which adds about a third. pylivelink warns when a binary file passes
-32 KB:
+an address allows, which makes it about 40% longer in the link than on disk. pylivelink
+warns when a binary file passes 32 KB:
 
 ```{python}
 #| warning: true
@@ -76,6 +80,10 @@ Path("photo.png").write_bytes(os.urandom(40_000))
 link = ll.pyodide_repl_project(["quakes.csv", "photo.png"])
 len(str(link))
 ```
+
+![](images/text-vs-binary-light.svg){.light-content fig-alt="Two files drawn to one scale. quakes.csv, 1,000 rows of text, is 21,922 bytes on disk and 12,026 characters in the link, 45% shorter, because text compresses. photo.png, 40,000 random bytes, is 56,846 characters in the link, 42% longer, because the bytes do not compress and have to be written in characters an address allows."}
+
+![](images/text-vs-binary-dark.svg){.dark-content fig-alt="Two files drawn to one scale. quakes.csv, 1,000 rows of text, is 21,922 bytes on disk and 12,026 characters in the link, 45% shorter, because text compresses. photo.png, 40,000 random bytes, is 56,846 characters in the link, 42% longer, because the bytes do not compress and have to be written in characters an address allows."}
 
 ## Text encoding
 
@@ -88,7 +96,7 @@ Path("cafe.csv").write_bytes("name\nCafé\n".encode("latin-1"))
 type(ll.decode_link(ll.pyodide_repl_project(["cafe.csv"])).files["cafe.csv"])
 ```
 
-Save it as UTF-8 to put it back on the text side. A script has to be UTF-8 text, and
+Save it as UTF-8 to put it back on the text side. A script has to be UTF-8 text.
 pylivelink says so when it is not.
 
 ## Privacy
@@ -104,3 +112,32 @@ A link holds the files as they were when you made it. To change them, make a new
 hand it out again. Anyone with the old link still sees the old files. For a workshop that is
 often what you want, since everyone gets the same data and the link still works next term.
 When the data changes on its own, have the code fetch it.
+
+## Host or carry
+
+Carry the files in the link when the data is small, settled and fine to share. Host a file
+when any of these holds: it runs past a few thousand rows, it will change after you hand it
+out, it is private or the link has to fit a QR code or a field that caps its length.
+
+![](images/carry-or-host-light.svg){.light-content fig-alt="A decision chart. Four conditions, More than a few thousand rows, Changes after you hand it out, Private and Has to fit a QR code or a capped field, each lead by yes to Host the file: the code fetches it, so the link stays short. When none holds, the path ends at Carry it in the link."}
+
+![](images/carry-or-host-dark.svg){.dark-content fig-alt="A decision chart. Four conditions, More than a few thousand rows, Changes after you hand it out, Private and Has to fit a QR code or a capped field, each lead by yes to Host the file: the code fetches it, so the link stays short. When none holds, the path ends at Carry it in the link."}
+
+Put a hosted file at an address that lets other sites read it, such as a file in a public
+GitHub repository. Have the code fetch it with Pyodide's `open_url()`:
+
+```{python}
+fetch = """
+import pandas as pd
+from pyodide.http import open_url
+
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+tips = pd.read_csv(open_url(url))
+print(tips.shape)
+"""
+
+ll.pyodide_repl_link(fetch, autorun=True)
+```
+
+The link stays short however large the file grows. The code reads the file as it is when
+the page opens.

@@ -12,11 +12,15 @@ os.chdir(tempfile.mkdtemp())
 ```
 
 `decode_link()` reads the files out of a link. It works on the links pylivelink makes, on
-the ones pyodidarian's Share button makes, and on webR, webrarian and Shinylive links, from
+the ones pyodidarian's Share button makes and on webR, webrarian and Shinylive links, from
 livelink in R too.
 
 Reading a link fetches nothing and runs nothing, so it is safe on a link you have not
 opened yet.
+
+![](images/roundtrip-light.svg){.light-content fig-alt="Your files, main.py and helpers.py, become one link through pyodide_repl_project(). decode_link() reads the same files back out of the link and write() saves them to a folder. decode_link() reads links to pyodidarian, webR and Shinylive. Reading a link fetches nothing and runs nothing."}
+
+![](images/roundtrip-dark.svg){.dark-content fig-alt="Your files, main.py and helpers.py, become one link through pyodide_repl_project(). decode_link() reads the same files back out of the link and write() saves them to a folder. decode_link() reads links to pyodidarian, webR and Shinylive. Reading a link fetches nothing and runs nothing."}
 
 ```{python}
 import pylivelink as ll
@@ -46,8 +50,8 @@ decoded.write("from-link")
 ```
 
 It makes the folder if it is not there. It writes nothing when a file is already in the
-folder, unless you pass `overwrite=True`, and nothing when a file's name would put it
-outside the folder, such as `../notes.py`.
+folder unless you pass `overwrite=True`. It also writes nothing when a file's name would put
+it outside the folder, such as `../notes.py`.
 
 ## Work handed back
 
@@ -61,7 +65,7 @@ ll.decode_link(student_link).write("hand-ins/ada")
 
 ## From a terminal
 
-`pyll read` lists what a link holds, and `--write` saves it:
+`pyll read` lists what a link holds. `--write` saves it:
 
 ```bash
 pyll read "https://coatless-wasm.github.io/pyodidarian/repl/?run=true#code=...&mz"

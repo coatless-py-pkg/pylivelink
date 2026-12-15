@@ -25,6 +25,10 @@ for name, text in files.items():
 starts in, so `import helpers` finds `helpers.py` and `pd.read_csv("data/cars.csv")` finds
 the data.
 
+![](images/project-light.svg){.light-content fig-alt="The folder week-1 holds main.py, helpers.py, data/cars.csv, .env and __pycache__, with .env and __pycache__ struck out as left out of the link. One call, ll.pyodide_repl_project(&quot;week-1&quot;), makes one link of 320 characters. The page it opens lists data/cars.csv, helpers.py and main.py in its Files pane with main.py in the editor."}
+
+![](images/project-dark.svg){.dark-content fig-alt="The folder week-1 holds main.py, helpers.py, data/cars.csv, .env and __pycache__, with .env and __pycache__ struck out as left out of the link. One call, ll.pyodide_repl_project(&quot;week-1&quot;), makes one link of 320 characters. The page it opens lists data/cars.csv, helpers.py and main.py in its Files pane with main.py in the editor."}
+
 ## A whole folder
 
 Give it a folder and every file in it goes in, folders inside it too:
@@ -40,13 +44,13 @@ link.files
 link
 ```
 
-Names that start with a dot, such as `.env` or `.git`, stay out, and so does
+Names that start with a dot, such as `.env` or `.git`, stay out. So does
 `__pycache__`. A file that holds a password or a token never ends up in a link by accident.
 
 ## A list of files
 
 To choose the files yourself, list their paths. They are named from the deepest folder that
-holds them all, or from `base_dir`:
+holds them all or from `base_dir`:
 
 ```{python}
 ll.pyodide_repl_project(["week-1/main.py", "week-1/helpers.py", "week-1/data/cars.csv"]).files

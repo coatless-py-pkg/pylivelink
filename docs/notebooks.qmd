@@ -5,6 +5,10 @@ description: Jupyter notebooks, Quarto documents and plain text.
 
 ## Jupyter
 
+![](images/notebook-light.svg){.light-content fig-alt="A notebook cell runs ll.pyodide_repl_link(&quot;analysis.py&quot;, autorun=True) and shows Open in pyodidarian as text you can click. An arrow leads to a browser at the link's address, where the pyodidarian page has analysis.py in the editor and the terminal shows it ran and printed 160.25."}
+
+![](images/notebook-dark.svg){.dark-content fig-alt="A notebook cell runs ll.pyodide_repl_link(&quot;analysis.py&quot;, autorun=True) and shows Open in pyodidarian as text you can click. An arrow leads to a browser at the link's address, where the pyodidarian page has analysis.py in the editor and the terminal shows it ran and printed 160.25."}
+
 When a link is the last value of a cell, Jupyter shows it as text you can click:
 
 ```{python}
@@ -13,7 +17,7 @@ import pylivelink as ll
 ll.pyodide_repl_link("print('Hello from Python')", autorun=True)
 ```
 
-An exercise shows both its links, and a folder of scripts shows a list. This page is a
+An exercise shows both its links. A folder of scripts shows a list. This page is a
 Quarto document, so what you see above is what a notebook shows.
 
 `print()` gives the plain address, for copying into a message or a slide:

@@ -3,7 +3,7 @@ title: Commands
 description: The pylivelink command, also installed as pyll.
 ---
 
-Installing pylivelink installs a command, `pylivelink`, and a short name for it, `pyll`.
+Installing pylivelink installs the command `pylivelink` and its short name `pyll`.
 Each subcommand calls one function and prints the link, so you can make links without
 opening Python. `python -m pylivelink` runs it too.
 
@@ -14,6 +14,10 @@ opening Python. `python -m pylivelink` runs it too.
 | `pyll folder FOLDER` | a link for each script in a folder | `pyodide_repl_directory()` |
 | `pyll exercise EXERCISE SOLUTION --name NAME` | an exercise link and a solution link | `pyodide_repl_exercise()` |
 | `pyll read URL` | the files in a link | `decode_link()` |
+
+![](images/commands-light.svg){.light-content fig-alt="A terminal session. pyll link analysis.py --run prints a link. pyll folder week-1 prints lab_1.py and lab_2.py, each with a tab and its link. pyll read with the first link prints analysis.py, 4 lines, runs when the link opens."}
+
+![](images/commands-dark.svg){.dark-content fig-alt="A terminal session. pyll link analysis.py --run prints a link. pyll folder week-1 prints lab_1.py and lab_2.py, each with a tab and its link. pyll read with the first link prints analysis.py, 4 lines, runs when the link opens."}
 
 ## Make links
 
@@ -36,7 +40,7 @@ These options work with every command that makes a link:
 | Option | Meaning |
 |---|---|
 | `--run` | run the code when the link opens (not on `exercise`, whose solution always runs) |
-| `--package NAME` | install a package from PyPI first; give it once for each package |
+| `--package NAME` | install a package from PyPI first, given once for each package |
 | `--panels LIST` | the panels to show, such as `editor-terminal` |
 | `--base-url URL` | open the link in your own pyodidarian site |
 | `--open` | open the link in your browser too (not on `folder`) |
