@@ -1,5 +1,6 @@
 """Turning what a caller passes into file names and contents."""
 
+import fnmatch
 import os
 import re
 import warnings
@@ -8,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 Content = str | bytes
-Files = Mapping[str, Content] | Iterable[str | os.PathLike[str]]
+Files = str | os.PathLike[str] | Mapping[str, Content] | Iterable[str | os.PathLike[str]]
 
 _SCRIPT_NAME = re.compile(r"[^\n()=]+\.(py|r)", re.IGNORECASE)
 _BINARY_WARNING = 32 * 1024
@@ -47,9 +48,17 @@ def read_script(code: str | os.PathLike[str], filename: str | None, default: str
 
 
 def read_files(files: Files, base_dir: str | os.PathLike[str] | None) -> dict[str, Content]:
-    """Several files, given as names and contents or as paths."""
-    if isinstance(files, (str, bytes, os.PathLike)):
-        raise TypeError("files must be a mapping of names to contents or a list of paths")
+    """Several files, given as a folder, as names and contents or as paths."""
+    if isinstance(files, (str, os.PathLike)):
+        root = Path(files)
+        if not root.is_dir():
+            raise TypeError(
+                f"{root} is not a folder. files must be a folder, a mapping of names to contents "
+                "or a list of paths"
+            )
+        files, base_dir = folder_files(root), root if base_dir is None else base_dir
+    if isinstance(files, bytes):
+        raise TypeError("files must be a folder, a mapping of names to contents or a list of paths")
     contents = _from_mapping(files) if isinstance(files, Mapping) else _from_paths(files, base_dir)
     if not contents:
         raise ValueError("there are no files to put in the link")
@@ -61,6 +70,25 @@ def read_files(files: Files, base_dir: str | os.PathLike[str] | None) -> dict[st
                 stacklevel=3,
             )
     return contents
+
+
+def folder_files(root: Path, pattern: str = "*", recursive: bool = True) -> list[Path]:
+    """The files in a folder whose names match `pattern`, sorted by their path in the folder.
+
+    A name that starts with a dot, such as ``.env``, matches only a pattern that starts with one.
+    Folders that start with a dot and ``__pycache__`` are never read.
+    """
+    found: list[Path] = []
+    hidden = pattern.startswith(".")
+    for entry in root.iterdir():
+        if entry.is_dir():
+            if recursive and not entry.name.startswith(".") and entry.name != "__pycache__":
+                found += folder_files(entry, pattern, recursive)
+        elif fnmatch.fnmatchcase(entry.name, pattern) and (
+            hidden or not entry.name.startswith(".")
+        ):
+            found.append(entry)
+    return sorted(found, key=lambda path: path.relative_to(root).as_posix())
 
 
 def _existing_file(code: str) -> Path | None:

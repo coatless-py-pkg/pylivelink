@@ -8,13 +8,14 @@ import warnings
 import zlib
 from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import quote, urlencode
 
 import lzstring
 import msgpack
 
-from ._files import Content, Files, read_files, read_script
+from ._files import Content, Files, folder_files, read_files, read_script
 
 PYODIDE_URL = "https://coatless-wasm.github.io/pyodidarian/repl/"
 WEBR_URL = "https://webr.r-wasm.org/{version}/"
@@ -47,6 +48,37 @@ class Link:
 
     def _repr_markdown_(self) -> str:
         return f"[Open in {self.opens_in}]({self.url})"
+
+
+@dataclass(frozen=True)
+class Exercise:
+    """An exercise and its solution, as two links.
+
+    As the last value of a notebook cell, it shows both links.
+
+    Attributes:
+        exercise: The link to the exercise, which opens without running.
+        solution: The link to the solution, which runs when it opens.
+    """
+
+    exercise: Link
+    solution: Link
+
+    def _repr_markdown_(self) -> str:
+        return (
+            f"- [Open the exercise in {self.exercise.opens_in}]({self.exercise.url})\n"
+            f"- [Open the solution in {self.solution.opens_in}]({self.solution.url})"
+        )
+
+
+class Links(dict[str, Link]):
+    """Links by the path of the script each one holds.
+
+    As the last value of a notebook cell, it shows as a list of links.
+    """
+
+    def _repr_markdown_(self) -> str:
+        return "\n".join(f"- [{name}]({link.url})" for name, link in self.items())
 
 
 def pyodide_repl_link(
@@ -89,10 +121,11 @@ def pyodide_repl_project(
     The files land in the folder Python starts in, so ``import utils`` finds ``utils.py``.
 
     Args:
-        files: Names and contents, such as ``{"main.py": "import utils", ...}``, or a list of
-            paths.
-        base_dir: The folder paths are named from. Defaults to the deepest folder that holds
-            them all.
+        files: A folder, names and contents, such as ``{"main.py": "import utils", ...}``, or
+            a list of paths. Every file in a folder goes in, except names that start with a
+            dot, such as ``.env``, and ``__pycache__``.
+        base_dir: The folder paths are named from. Defaults to the folder given, or to the
+            deepest folder that holds all the paths.
         autorun: Run the Python files, in the order given, when the link opens. A site built
             with pyodidarian 0.1.1 or earlier tries to run every file, so a data file prints
             an error there.
@@ -101,6 +134,81 @@ def pyodide_repl_project(
         base_url: As in `pyodide_repl_link`.
     """
     return _pyodide(read_files(files, base_dir), autorun, packages, panels, base_url)
+
+
+def pyodide_repl_exercise(
+    exercise: str | os.PathLike[str],
+    solution: str | os.PathLike[str],
+    *,
+    name: str,
+    packages: str | Iterable[str] = (),
+    panels: str | Iterable[str] | None = None,
+    base_url: str = PYODIDE_URL,
+) -> Exercise:
+    """Make an exercise and its solution, as two links to a pyodidarian page.
+
+    The exercise opens without running, so a student starts from your code. The solution
+    opens and runs.
+
+    Args:
+        exercise: The exercise's Python code, or the path of a file that holds it.
+        solution: The solution's Python code, or the path of a file that holds it.
+        name: The files' name in the page: ``<name>_exercise.py`` and ``<name>_solution.py``.
+        packages: As in `pyodide_repl_link`.
+        panels: As in `pyodide_repl_link`.
+        base_url: As in `pyodide_repl_link`.
+    """
+    if not name or "/" in name or "\\" in name:
+        raise ValueError(f"name must be a plain file name, such as 'week-1', not {name!r}")
+    task = read_script(exercise, f"{name}_exercise.py", "script.py")
+    answer = read_script(solution, f"{name}_solution.py", "script.py")
+    return Exercise(
+        _pyodide(task, False, packages, panels, base_url),
+        _pyodide(answer, True, packages, panels, base_url),
+    )
+
+
+def pyodide_repl_directory(
+    path: str | os.PathLike[str],
+    *,
+    pattern: str = "*.py",
+    recursive: bool = False,
+    autorun: bool = False,
+    packages: str | Iterable[str] = (),
+    panels: str | Iterable[str] | None = None,
+    base_url: str = PYODIDE_URL,
+) -> Links:
+    """Make one link for each script in a folder, to a pyodidarian page.
+
+    To put the whole folder in one link, pass it to `pyodide_repl_project`.
+
+    Args:
+        path: The folder.
+        pattern: The scripts to take, as a file name pattern such as ``lab_*.py``. A name that
+            starts with a dot matches only a pattern that starts with one.
+        recursive: Read the folders inside it too. Folders that start with a dot and
+            ``__pycache__`` are never read.
+        autorun: Run each script when its link opens.
+        packages: As in `pyodide_repl_link`, for every link.
+        panels: As in `pyodide_repl_link`, for every link.
+        base_url: As in `pyodide_repl_link`.
+
+    Returns:
+        The links, by each script's path in the folder, in order.
+    """
+    root = Path(path)
+    if not root.is_dir():
+        raise NotADirectoryError(f"{root} is not a folder")
+    scripts = folder_files(root, pattern, recursive)
+    if not scripts:
+        raise ValueError(f"no file in {root} matches {pattern}")
+    return Links(
+        (
+            script.relative_to(root).as_posix(),
+            _pyodide(read_script(script, None, "script.py"), autorun, packages, panels, base_url),
+        )
+        for script in scripts
+    )
 
 
 def webr_repl_link(
@@ -143,9 +251,8 @@ def webr_repl_project(
     refused. A webrarian site makes folders: name it in ``base_url``.
 
     Args:
-        files: Names and contents, or a list of paths.
-        base_dir: The folder paths are named from. Defaults to the deepest folder that holds
-            them all.
+        files: As in `pyodide_repl_project`.
+        base_dir: As in `pyodide_repl_project`.
         autorun: The R files to run when the link opens, or ``True`` for all of them.
         panels: As in `webr_repl_link`.
         version: As in `webr_repl_link`.
@@ -195,7 +302,7 @@ def shinylive_project(
     """Make a link that opens a Shiny app of several files in Shinylive.
 
     Args:
-        files: Names and contents, or a list of paths. One is ``app.py``, or ``app.R`` for R.
+        files: As in `pyodide_repl_project`. One is ``app.py``, or ``app.R`` for R.
         engine: ``python`` or ``r``.
         base_dir: The folder paths are named from. Defaults to the deepest folder that holds
             them all.

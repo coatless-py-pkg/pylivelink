@@ -45,6 +45,31 @@ ll.pyodide_repl_project(["main.py", "helpers.py", "data/cars.csv"])
 ll.pyodide_repl_project({"main.py": "import helpers", "helpers.py": "x = 1"})
 ```
 
+## Exercises and a week of labs
+
+`pyodide_repl_exercise()` makes an exercise and its solution as two links. The exercise opens
+without running, so a student starts from your code. The solution opens and runs:
+
+```python
+pair = ll.pyodide_repl_exercise(
+    "prices = [3, 5, 8]\nmean = ...  # fill this in",
+    "prices = [3, 5, 8]\nmean = sum(prices) / len(prices)\nprint(mean)",
+    name="mean-price",
+)
+pair.exercise, pair.solution
+```
+
+A folder of scripts becomes a link for each, or one link for the whole folder:
+
+```python
+ll.pyodide_repl_directory("week-1")  # {"lab_1.py": Link, "lab_2.py": Link}
+ll.pyodide_repl_project("week-1")  # every file in the folder, in one link
+```
+
+Names that start with a dot, such as `.env`, stay out of a folder's links.
+
+## Your own site
+
 `base_url` opens the link in a pyodidarian site of your own, next to the files and
 packages that site already has.
 
