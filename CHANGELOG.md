@@ -11,3 +11,5 @@
 * `pyodide_repl_project()`, `webr_repl_project()` and `shinylive_project()` also take a
   folder, and leave out its hidden files and `__pycache__`.
 * `decode_link()` reads a link back, and `write()` saves its files.
+* The `pylivelink` command, also installed as `pyll`, makes the same links from a terminal:
+  `link`, `project`, `folder`, `exercise` and `read`.

@@ -27,6 +27,10 @@ classifiers = [
 ]
 dependencies = ["lzstring>=1.0.4", "msgpack>=1.0"]
 
+[project.scripts]
+pylivelink = "pylivelink._cli:main"
+pyll = "pylivelink._cli:main"
+
 [project.urls]
 Repository = "https://github.com/coatless-py-pkg/pylivelink"
 Issues = "https://github.com/coatless-py-pkg/pylivelink/issues"

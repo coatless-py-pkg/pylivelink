@@ -68,6 +68,21 @@ ll.pyodide_repl_project("week-1")  # every file in the folder, in one link
 
 Names that start with a dot, such as `.env`, stay out of a folder's links.
 
+## Command line
+
+The same links from a terminal. `pyll` is a short name for `pylivelink`:
+
+```sh
+pyll link analysis.py --run   # a link for one script
+pyll project week-1           # one link for a whole folder
+pyll folder week-1            # a link for each script in it
+pyll exercise task.py answer.py --name mean-price
+pyll read URL                 # what a link holds
+```
+
+`--open` opens the link in your browser too, and `pyll link -` makes a link for code piped
+in.
+
 ## Your own site
 
 `base_url` opens the link in a pyodidarian site of your own, next to the files and
