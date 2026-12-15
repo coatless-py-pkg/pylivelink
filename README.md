@@ -5,8 +5,8 @@ person you send it to has nothing to install.
 
 The code is inside the link, after the `#`, which browsers do not send to a server. This
 is the Python companion of the R package
-[livelink](https://r-pkg.thecoatlessprofessor.com/livelink/), and each reads the links
-the other makes.
+[livelink](https://r-pkg.thecoatlessprofessor.com/livelink/). Each reads the links the
+other makes.
 
 The [documentation](https://py-pkg.thecoatlessprofessor.com/pylivelink/) has a guide for
 each use and every function's reference.
@@ -62,7 +62,7 @@ pair = ll.pyodide_repl_exercise(
 pair.exercise, pair.solution
 ```
 
-A folder of scripts becomes a link for each, or one link for the whole folder:
+A folder of scripts becomes a link for each script or one link for the whole folder:
 
 ```python
 ll.pyodide_repl_directory("week-1")  # {"lab_1.py": Link, "lab_2.py": Link}
@@ -83,8 +83,7 @@ pyll exercise task.py answer.py --name mean-price
 pyll read URL                 # what a link holds
 ```
 
-`--open` opens the link in your browser too, and `pyll link -` makes a link for code piped
-in.
+`--open` also opens the link in your browser. `pyll link -` makes a link for code piped in.
 
 ## Your own site
 
@@ -106,7 +105,7 @@ A link shows as clickable text when it is the last value of a Jupyter or Quarto 
 
 ## Reading a link
 
-`decode_link()` reads any of these links, and the ones the Share buttons make. It
+`decode_link()` reads any of these links and the ones the Share buttons make. It
 fetches nothing and runs nothing.
 
 ```python

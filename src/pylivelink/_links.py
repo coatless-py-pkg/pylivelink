@@ -93,7 +93,7 @@ def pyodide_repl_link(
     """Make a link that opens Python code in a pyodidarian page.
 
     Args:
-        code: Python code, or the path of a file that holds it.
+        code: Python code or the path of a file that holds it.
         filename: The script's name in the page. Defaults to the file's own name, or
             ``script.py`` for code.
         autorun: Run the code when the link opens.
@@ -121,10 +121,10 @@ def pyodide_repl_project(
     The files land in the folder Python starts in, so ``import utils`` finds ``utils.py``.
 
     Args:
-        files: A folder, names and contents, such as ``{"main.py": "import utils", ...}``, or
-            a list of paths. Every file in a folder goes in, except names that start with a
-            dot, such as ``.env``, and ``__pycache__``.
-        base_dir: The folder paths are named from. Defaults to the folder given, or to the
+        files: A folder, a list of paths or names and contents, such as
+            ``{"main.py": "import utils", ...}``. Every file in a folder goes in except
+            ``__pycache__`` and names that start with a dot, such as ``.env``.
+        base_dir: The folder paths are named from. Defaults to the folder given or to the
             deepest folder that holds all the paths.
         autorun: Run the Python files, in the order given, when the link opens. A site built
             with pyodidarian 0.1.1 or earlier tries to run every file, so a data file prints
@@ -151,8 +151,8 @@ def pyodide_repl_exercise(
     opens and runs.
 
     Args:
-        exercise: The exercise's Python code, or the path of a file that holds it.
-        solution: The solution's Python code, or the path of a file that holds it.
+        exercise: The exercise's Python code or the path of a file that holds it.
+        solution: The solution's Python code or the path of a file that holds it.
         name: The files' name in the page: ``<name>_exercise.py`` and ``<name>_solution.py``.
         packages: As in `pyodide_repl_link`.
         panels: As in `pyodide_repl_link`.
@@ -223,7 +223,7 @@ def webr_repl_link(
     """Make a link that opens R code in the webR REPL.
 
     Args:
-        code: R code, or the path of a file that holds it.
+        code: R code or the path of a file that holds it.
         filename: The script's name in the page. Defaults to the file's own name, or
             ``script.R`` for code.
         autorun: Run the code when the link opens.
@@ -253,7 +253,7 @@ def webr_repl_project(
     Args:
         files: As in `pyodide_repl_project`.
         base_dir: As in `pyodide_repl_project`.
-        autorun: The R files to run when the link opens, or ``True`` for all of them.
+        autorun: The R files to run when the link opens. ``True`` runs all of them.
         panels: As in `webr_repl_link`.
         version: As in `webr_repl_link`.
         base_url: As in `webr_repl_link`.
@@ -271,7 +271,7 @@ def shinylive_py_link(
     """Make a link that opens a Shiny for Python app in Shinylive.
 
     Args:
-        code: The app's code, or the path of a file that holds it.
+        code: The app's code or the path of a file that holds it.
         mode: ``editor`` shows the code next to the app and ``app`` shows the app alone.
         header: Show Shinylive's header above the app in ``app`` mode.
         base_url: The address of another Shinylive site, up to the ``#``.
@@ -302,7 +302,7 @@ def shinylive_project(
     """Make a link that opens a Shiny app of several files in Shinylive.
 
     Args:
-        files: As in `pyodide_repl_project`. One is ``app.py``, or ``app.R`` for R.
+        files: As in `pyodide_repl_project`. One is ``app.py``. For R it is ``app.R``.
         engine: ``python`` or ``r``.
         base_dir: As in `pyodide_repl_project`.
         mode: As in `shinylive_py_link`.

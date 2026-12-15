@@ -38,7 +38,7 @@ class DecodedLink:
     autorun: tuple[str, ...] = ()
 
     def write(self, folder: str | os.PathLike[str], *, overwrite: bool = False) -> list[Path]:
-        """Write the files into a folder, and return their paths.
+        """Write the files into a folder and return their paths.
 
         Args:
             folder: The folder, made if it is not there.
@@ -66,7 +66,7 @@ def decode_link(link: str | Link) -> DecodedLink:
     Nothing is fetched and nothing runs.
 
     Raises:
-        ValueError: The link holds no code, or its code is cut short or damaged.
+        ValueError: The link holds no code or its code is cut short or damaged.
     """
     parts = urlsplit(str(link))
     fields = parts.fragment.split("&")

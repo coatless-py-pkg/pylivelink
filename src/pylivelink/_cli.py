@@ -27,7 +27,7 @@ def _page_options(parser: argparse.ArgumentParser, run: bool = True) -> None:
         action="append",
         default=[],
         metavar="NAME",
-        help="a package to install from PyPI first; give it once for each package",
+        help="a package to install from PyPI first, given once for each package",
     )
     parser.add_argument(
         "--panels",
@@ -57,7 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     link = commands.add_parser(
         "link", help="a link for one script", description="Print a link for one script."
     )
-    link.add_argument("script", help="the script, or - to read the code piped in")
+    link.add_argument("script", help="the script, or - for the code piped in")
     link.add_argument("--filename", help="the script's name in the page")
     _page_options(link)
     link.add_argument("--open", action="store_true", help="open the link in your browser too")
@@ -65,12 +65,10 @@ def _parser() -> argparse.ArgumentParser:
     project = commands.add_parser(
         "project",
         help="one link for a folder or several files",
-        description="Print one link for a whole folder, or for several files. Names that start "
+        description="Print one link for a whole folder or for several files. Names that start "
         "with a dot, such as .env, stay out of a folder's link.",
     )
-    project.add_argument(
-        "files", nargs="+", metavar="PATH", help="a folder, or the files to put in"
-    )
+    project.add_argument("files", nargs="+", metavar="PATH", help="a folder or the files to put in")
     project.add_argument("--base-dir", metavar="FOLDER", help="the folder the files are named from")
     _page_options(project)
     project.add_argument("--open", action="store_true", help="open the link in your browser too")
@@ -91,8 +89,8 @@ def _parser() -> argparse.ArgumentParser:
     exercise = commands.add_parser(
         "exercise",
         help="an exercise and its solution",
-        description="Print an exercise link, which opens without running, and a solution link, "
-        "which opens and runs.",
+        description="Print an exercise link that opens without running and a solution link "
+        "that opens and runs.",
     )
     exercise.add_argument("exercise", help="the exercise's script")
     exercise.add_argument("solution", help="the solution's script")
