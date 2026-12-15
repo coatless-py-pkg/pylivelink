@@ -1,0 +1,108 @@
+---
+title: Teaching with links
+description: Exercises with their solutions, a week of labs, data for a lab and work handed back.
+---
+
+```{python}
+#| include: false
+import os
+import tempfile
+from pathlib import Path
+
+os.chdir(tempfile.mkdtemp())
+files = {
+    "week-1/lab_1.py": "# Lab 1: print your name\nname = 'Ada'\nprint(f'Hello, {name}')\n",
+    "week-1/lab_2.py": "# Lab 2: the mean of a list\nprices = [3, 5, 8]\nprint(sum(prices) / len(prices))\n",
+    "week-1/notes.py": "# Notes for the TA, not a lab\n",
+    "week-1/lab_3/main.py": "import pandas as pd\n\nprint(pd.read_csv('scores.csv').mean())\n",
+    "week-1/lab_3/scores.csv": "score\n71\n88\n93\n",
+    "task.py": "prices = [3, 5, 8]\nmean = ...  # fill this in\nprint(mean)\n",
+    "answer.py": "prices = [3, 5, 8]\nmean = sum(prices) / len(prices)\nprint(mean)\n",
+}
+for name, text in files.items():
+    Path(name).parent.mkdir(parents=True, exist_ok=True)
+    Path(name).write_text(text, encoding="utf-8")
+```
+
+A link is a handout that runs. Students open it on a lab computer, a laptop or a phone and
+start from your code, with nothing to install first.
+
+## An exercise and its solution
+
+`pyodide_repl_exercise()` makes two links from a task and its answer. The exercise opens
+without running, so a student starts from your code and fills in the gap. The solution opens
+and runs.
+
+```{python}
+import pylivelink as ll
+
+pair = ll.pyodide_repl_exercise(
+    "prices = [3, 5, 8]\nmean = ...  # fill this in\nprint(mean)",
+    "prices = [3, 5, 8]\nmean = sum(prices) / len(prices)\nprint(mean)",
+    name="mean-price",
+)
+pair
+```
+
+The files are named after `name`: `mean-price_exercise.py` and `mean-price_solution.py`.
+Either side can be a script on disk:
+
+```{python}
+pair = ll.pyodide_repl_exercise("task.py", "answer.py", name="mean-price")
+pair.exercise.files, pair.solution.files
+```
+
+Hand out the exercise first and post the solution after the deadline. Both links hold the
+code in full, so keep the solution link to yourself until then.
+
+## A week of labs
+
+`pyodide_repl_directory()` makes a link for each script in a folder, keyed by its name:
+
+```{python}
+labs = ll.pyodide_repl_directory("week-1", pattern="lab_*.py")
+labs
+```
+
+`pattern` picks the scripts, so `notes.py` stays out. `recursive=True` reads the folders inside
+too. To hand out a lab that has its own data, give its folder to `pyodide_repl_project()`
+instead, and the script and the data travel together. The student opens `main.py` and
+presses Run:
+
+```{python}
+ll.pyodide_repl_project("week-1/lab_3")
+```
+
+## Links in your notes
+
+In a Quarto document or a Jupyter notebook a link shows as text a reader can click, so lecture
+notes can carry the code for each example. See
+[Links in notebooks and documents](notebooks.qmd).
+
+To print the links for a handout, take the addresses:
+
+```{python}
+for name, link in labs.items():
+    print(name, link.url)
+```
+
+## Work handed back
+
+pyodidarian's Share button turns what a student has in the page into a link of the same kind.
+When they send it back, `decode_link()` reads it and `write()` saves the files, so you can run
+them on your own computer. Nothing in the link runs while it is read. See
+[Reading a link back](reading-links.qmd).
+
+```python
+ll.decode_link(student_link).write("hand-ins/ada")
+```
+
+## From a terminal
+
+The same handouts come from the `pyll` command:
+
+```bash
+pyll exercise task.py answer.py --name mean-price
+pyll folder week-1 --pattern "lab_*.py"
+pyll project week-1/lab_3
+```

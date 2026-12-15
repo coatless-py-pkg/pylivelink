@@ -1,0 +1,78 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: pylivelink
+  description: Links that open Python code in the browser, with nothing to install.
+  site-url: https://py-pkg.thecoatlessprofessor.com/pylivelink/
+  repo-url: https://github.com/coatless-py-pkg/pylivelink
+  navbar:
+    left:
+      - text: Get started
+        href: getting-started.qmd
+      - text: Guides
+        menu:
+          - projects.qmd
+          - teaching.qmd
+          - notebooks.qmd
+          - reading-links.qmd
+          - limits.qmd
+          - r-and-shiny.qmd
+      - text: Commands
+        href: commands.qmd
+      - text: Reference
+        href: reference/index.qmd
+      - text: Changelog
+        href: changelog.qmd
+    right:
+      - text: Empty REPL
+        href: https://coatless-wasm.github.io/pyodidarian/repl/
+      - icon: github
+        href: https://github.com/coatless-py-pkg/pylivelink
+  page-footer:
+    left: "pylivelink is released under AGPL-3.0-or-later."
+
+format:
+  html:
+    theme:
+      light: [flatly, theme.scss, rules.scss]
+      dark: [darkly, theme-dark.scss, rules.scss]
+    toc: true
+    code-copy: true
+
+# Every Python cell runs when the site builds, so each link on it was made by the code above it.
+jupyter: python3
+execute:
+  freeze: false
+
+quartodoc:
+  package: pylivelink
+  dir: reference
+  title: Reference
+  sections:
+    - title: Python links
+      desc: Links that open Python code in a pyodidarian page.
+      contents:
+        - pyodide_repl_link
+        - pyodide_repl_project
+        - pyodide_repl_exercise
+        - pyodide_repl_directory
+    - title: R and Shiny links
+      desc: Links that open R code in webR, and Shiny apps in Shinylive.
+      contents:
+        - webr_repl_link
+        - webr_repl_project
+        - shinylive_py_link
+        - shinylive_r_link
+        - shinylive_project
+    - title: Reading a link
+      contents:
+        - decode_link
+        - DecodedLink
+    - title: Results
+      desc: What the functions return.
+      contents:
+        - Link
+        - Links
+        - Exercise

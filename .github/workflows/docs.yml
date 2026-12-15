@@ -1,0 +1,59 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  # A pull request builds the site and stops there. A push to main deploys,
+  # and so does a run started by hand on main.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Runs that can deploy share the "pages" group and wait for each other, so
+  # a deploy that has started is never cancelled. A pull request builds in a
+  # group of its own, where a newer push replaces the build before it.
+  group: ${{ github.event_name == 'pull_request' && format('docs-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked --group docs
+      - uses: quarto-dev/quarto-actions/setup@v2
+      # Writes docs/reference/ from the docstrings.
+      - run: uv run quartodoc build
+        working-directory: docs
+      # Runs every Python cell, so each link on the site is made by the code above it.
+      - run: uv run quarto render
+        working-directory: docs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/_site
+
+  deploy:
+    name: publish to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

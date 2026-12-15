@@ -1,0 +1,51 @@
+---
+title: Links in notebooks and documents
+description: Jupyter notebooks, Quarto documents and plain text.
+---
+
+## Jupyter
+
+When a link is the last value of a cell, Jupyter shows it as text you can click:
+
+```{python}
+import pylivelink as ll
+
+ll.pyodide_repl_link("print('Hello from Python')", autorun=True)
+```
+
+An exercise shows both its links, and a folder of scripts shows a list. This page is a
+Quarto document, so what you see above is what a notebook shows.
+
+`print()` gives the plain address, for copying into a message or a slide:
+
+```{python}
+print(ll.pyodide_repl_link("print(2 + 2)"))
+```
+
+## Quarto
+
+A Quarto document runs its Python cells when it renders, so lecture notes can carry a live
+link for each example. Hide the code that makes the link and leave the link:
+
+````markdown
+```{{python}}
+#| echo: false
+ll.pyodide_repl_link("examples/regression.py", autorun=True)
+```
+````
+
+The link is made again each time the document renders, so it always holds the script as it
+is on disk. Every link on this site is made that way.
+
+## Markdown
+
+The address is plain text, so it goes anywhere a link goes: a Markdown file, a README, a
+learning management system, an email. Wrap it in a Markdown link so the reader sees a short
+name instead of a long address:
+
+```{python}
+link = ll.pyodide_repl_link("print('Hello')")
+f"[Open the example]({link})"[:60] + "..."
+```
+
+Before you send a long link, read [Limits of a link](limits.qmd).

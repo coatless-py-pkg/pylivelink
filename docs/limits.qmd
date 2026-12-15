@@ -1,0 +1,106 @@
+---
+title: Limits of a link
+description: Length, binary files, text encoding, privacy and updates.
+---
+
+```{python}
+#| include: false
+import os
+import random
+import tempfile
+from pathlib import Path
+
+os.chdir(tempfile.mkdtemp())
+random.seed(1)
+rows = ["lat,long,depth,mag"]
+for _ in range(1000):
+    rows.append(
+        f"{random.uniform(-38, -10):.2f},{random.uniform(165, 188):.2f},"
+        f"{random.randint(40, 680)},{random.choice(range(40, 65)) / 10}"
+    )
+Path("quakes.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+```
+
+A link carries its own files, which is what makes it easy to hand out and also where its
+limits come from. This page covers those limits, so you can tell when a link is the right
+tool and when to host the data instead.
+
+## Length
+
+Everything is in the address, so more code or data makes a longer link. Text compresses on
+its way in, so a CSV usually ends up shorter in the link than on disk. Here is a table of
+1,000 earthquakes:
+
+```{python}
+import pylivelink as ll
+
+link = ll.pyodide_repl_project(["quakes.csv"])
+{"bytes on disk": Path("quakes.csv").stat().st_size, "characters in the link": len(str(link))}
+```
+
+A few hundred rows is comfortable, and a few thousand still works. Past that the data wants
+a home of its own, and the code can fetch it.
+
+## Where a long link breaks
+
+The code sits after the `#`, in the part of the address a browser keeps to itself, so the
+old rule about keeping a URL under 2,000 characters does not apply. Every current browser
+opens links far longer than a data link needs.
+
+| Browser | Rough URL limit |
+|---|---|
+| Chrome, Edge | 32,000 characters or more |
+| Firefox | about 65,000 characters |
+| Safari | about 80,000 characters |
+
+A link runs out of room somewhere else first, in whatever you paste it into:
+
+- A QR code holds about 2,900 characters before it stops scanning reliably.
+- Chat and mail apps can cut a long link short or turn only part of it blue. The page then
+  opens with none of the files.
+- A course website or a form may cap the length of a link it accepts.
+
+None of them warns you. Before you rely on a link, send it to yourself through the app the
+class will use and check that it opens with the files in place.
+
+## Binary files
+
+A file whose bytes are not text, such as a picture, a `.parquet` file or a pickle, is
+already packed tight, so it does not compress. It also has to be rewritten into characters
+an address allows, which adds about a third. pylivelink warns when a binary file passes
+32 KB:
+
+```{python}
+#| warning: true
+Path("photo.png").write_bytes(os.urandom(40_000))
+link = ll.pyodide_repl_project(["quakes.csv", "photo.png"])
+len(str(link))
+```
+
+## Text encoding
+
+pylivelink treats a file as text when its bytes are valid UTF-8. A spreadsheet on Windows can
+still save a CSV in an older encoding. The file travels as it is, but as a binary file, so it
+stops compressing:
+
+```{python}
+Path("cafe.csv").write_bytes("name\nCafé\n".encode("latin-1"))
+type(ll.decode_link(ll.pyodide_repl_project(["cafe.csv"])).files["cafe.csv"])
+```
+
+Save it as UTF-8 to put it back on the text side. A script has to be UTF-8 text, and
+pylivelink says so when it is not.
+
+## Privacy
+
+Whoever has the link has the files. You cannot put a password on it or take it back,
+because no server stands behind it to switch off. The link sits in browser history, in the
+message you sent and in the slides you emailed. Student records, unpublished results and
+anything under a data agreement belong behind a login, not in a link.
+
+## Updates
+
+A link holds the files as they were when you made it. To change them, make a new link and
+hand it out again. Anyone with the old link still sees the old files. For a workshop that is
+often what you want, since everyone gets the same data and the link still works next term.
+When the data changes on its own, have the code fetch it.

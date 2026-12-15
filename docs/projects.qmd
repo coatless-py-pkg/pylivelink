@@ -1,0 +1,84 @@
+---
+title: Several files and folders
+description: A project in one link, from a list of files, a mapping or a whole folder.
+---
+
+```{python}
+#| include: false
+import os
+import tempfile
+from pathlib import Path
+
+os.chdir(tempfile.mkdtemp())
+files = {
+    "week-1/main.py": "import helpers\nimport pandas as pd\n\ncars = pd.read_csv('data/cars.csv')\nprint(helpers.summary(cars))\n",
+    "week-1/helpers.py": "def summary(frame):\n    return frame.describe()\n",
+    "week-1/data/cars.csv": "mpg,cyl\n21,6\n22.8,4\n18.7,8\n",
+    "week-1/.env": "TOKEN=not-for-students\n",
+}
+for name, text in files.items():
+    Path(name).parent.mkdir(parents=True, exist_ok=True)
+    Path(name).write_text(text, encoding="utf-8")
+```
+
+`pyodide_repl_project()` puts several files in one link. They land in the folder Python
+starts in, so `import helpers` finds `helpers.py` and `pd.read_csv("data/cars.csv")` finds
+the data.
+
+## A whole folder
+
+Give it a folder and every file in it goes in, folders inside it too:
+
+```{python}
+import pylivelink as ll
+
+link = ll.pyodide_repl_project("week-1")
+link.files
+```
+
+```{python}
+link
+```
+
+Names that start with a dot, such as `.env` or `.git`, stay out, and so does
+`__pycache__`. A file that holds a password or a token never ends up in a link by accident.
+
+## A list of files
+
+To choose the files yourself, list their paths. They are named from the deepest folder that
+holds them all, or from `base_dir`:
+
+```{python}
+ll.pyodide_repl_project(["week-1/main.py", "week-1/helpers.py", "week-1/data/cars.csv"]).files
+```
+
+```{python}
+ll.pyodide_repl_project(["week-1/main.py", "week-1/helpers.py"], base_dir=".").files
+```
+
+## Names and contents
+
+A mapping of names to contents makes a project from code you already hold in Python:
+
+```{python}
+ll.pyodide_repl_project(
+    {"main.py": "import helpers\nprint(helpers.x)", "helpers.py": "x = 42"},
+    autorun=True,
+)
+```
+
+Contents can be text or bytes, so a picture or a small binary file can travel too. See
+[Limits of a link](limits.qmd) before you put a large one in.
+
+## What runs
+
+With `autorun=True` the page runs the files when it opens, in the order of the project. The
+empty REPL runs every file in the link, data files too, so a CSV prints an error before your
+script runs. Leave `autorun` off for a project that carries data: the reader opens `main.py`
+and presses Run. Keep it for a project of scripts, such as a script and the modules it
+imports.
+
+## Packages and panels
+
+`packages`, `panels` and `base_url` work as they do for one script. See
+[Get started](getting-started.qmd).

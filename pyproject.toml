@@ -32,12 +32,23 @@ pylivelink = "pylivelink._cli:main"
 pyll = "pylivelink._cli:main"
 
 [project.urls]
+Documentation = "https://py-pkg.thecoatlessprofessor.com/pylivelink/"
 Repository = "https://github.com/coatless-py-pkg/pylivelink"
 Issues = "https://github.com/coatless-py-pkg/pylivelink/issues"
 Changelog = "https://github.com/coatless-py-pkg/pylivelink/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = ["pytest>=8.3", "ruff>=0.15", "ty>=0.0.80"]
+docs = [
+    "quartodoc>=0.11.1",
+    # quartodoc 0.11.1 passes griffe 1.x docstring options that griffe 2 removed.
+    "griffe>=1.7,<2",
+    # Quarto runs the pages' Python cells through Jupyter.
+    "ipykernel>=6.29",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "pyyaml>=6.0",
+]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/LICENSE"]

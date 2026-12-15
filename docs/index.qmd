@@ -1,0 +1,47 @@
+---
+title: pylivelink
+subtitle: Python code in a link that runs in the browser
+---
+
+pylivelink turns Python code, a script or a folder of files into a link. The code travels
+inside the link, after the `#`, the part of an address a browser never sends to a server.
+Whoever opens it gets your code in an editor, running in their own browser on
+[Pyodide](https://pyodide.org) in an empty [pyodidarian](https://coatless-wasm.github.io/pyodidarian/)
+page. They install nothing, and you upload nothing.
+
+```{python}
+import pylivelink as ll
+
+ll.pyodide_repl_link("print('Hello from Python')", autorun=True)
+```
+
+That link is real: open it and the code runs. Every link on this site was made by the code
+above it when the site was built.
+
+## Install
+
+```bash
+pip install pylivelink
+```
+
+pylivelink needs Python 3.11 or newer and has two small dependencies. It also installs a
+command, `pylivelink`, with the short name `pyll`:
+
+```bash
+pyll link analysis.py --run
+```
+
+## Read on
+
+- [Get started](getting-started.qmd): a first link, a script, packages and panels.
+- [Several files and folders](projects.qmd): a project in one link.
+- [Teaching with links](teaching.qmd): exercises with their solutions and a week of labs.
+- [Links in notebooks and documents](notebooks.qmd): Jupyter and Quarto.
+- [Reading a link back](reading-links.qmd): what is inside a link, as files.
+- [Limits of a link](limits.qmd): length, binary files and text encoding.
+- [R and Shiny](r-and-shiny.qmd): webR and Shinylive links.
+- [Commands](commands.qmd) and the [reference](reference/index.qmd).
+
+pylivelink is the Python companion of the R package
+[livelink](https://r-pkg.thecoatlessprofessor.com/livelink/). The two make the same webR and
+Shinylive links and read each other's.

@@ -1,0 +1,89 @@
+---
+title: Reading a link back
+description: The files in a link, as text you can read and as files on disk.
+---
+
+```{python}
+#| include: false
+import os
+import tempfile
+
+os.chdir(tempfile.mkdtemp())
+```
+
+`decode_link()` reads the files out of a link. It works on the links pylivelink makes, on
+the ones pyodidarian's Share button makes, and on webR, webrarian and Shinylive links, from
+livelink in R too.
+
+Reading a link fetches nothing and runs nothing, so it is safe on a link you have not
+opened yet.
+
+```{python}
+import pylivelink as ll
+
+link = ll.pyodide_repl_project(
+    {"main.py": "import helpers\nprint(helpers.x)", "helpers.py": "x = 42"},
+    packages="cowsay",
+    autorun=True,
+)
+
+decoded = ll.decode_link(link)
+decoded.files
+```
+
+The link also says what the page does when it opens:
+
+```{python}
+decoded.packages, decoded.autorun
+```
+
+## Save the files
+
+`write()` saves the files into a folder and returns their paths:
+
+```{python}
+decoded.write("from-link")
+```
+
+It makes the folder if it is not there. It writes nothing when a file is already in the
+folder, unless you pass `overwrite=True`, and nothing when a file's name would put it
+outside the folder, such as `../notes.py`.
+
+## Work handed back
+
+A student who presses Share in pyodidarian gets a link that holds what they have in the
+page. When they send it to you, read it before you open it, then save it to run on your own
+computer:
+
+```python
+ll.decode_link(student_link).write("hand-ins/ada")
+```
+
+## From a terminal
+
+`pyll read` lists what a link holds, and `--write` saves it:
+
+```bash
+pyll read "https://coatless-wasm.github.io/pyodidarian/repl/?run=true#code=...&mz"
+```
+
+```{.text .message}
+main.py, 2 lines, runs when the link opens
+helpers.py, 1 line, runs when the link opens
+Packages: cowsay
+```
+
+```bash
+pyll read "$LINK" --write from-link
+```
+
+## A link that will not read
+
+A link that was cut short, by a chat app or by copying only part of it, cannot be read:
+
+```{python}
+#| error: true
+ll.decode_link(str(link)[:80])
+```
+
+Ask for the link again, sent as a file or pasted somewhere that keeps long text whole.

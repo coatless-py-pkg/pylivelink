@@ -1,0 +1,65 @@
+---
+title: Commands
+description: The pylivelink command, also installed as pyll.
+---
+
+Installing pylivelink installs a command, `pylivelink`, and a short name for it, `pyll`.
+Each subcommand calls one function and prints the link, so you can make links without
+opening Python. `python -m pylivelink` runs it too.
+
+| Command | Prints | Function |
+|---|---|---|
+| `pyll link SCRIPT` | a link for one script | `pyodide_repl_link()` |
+| `pyll project PATH...` | one link for a folder or several files | `pyodide_repl_project()` |
+| `pyll folder FOLDER` | a link for each script in a folder | `pyodide_repl_directory()` |
+| `pyll exercise EXERCISE SOLUTION --name NAME` | an exercise link and a solution link | `pyodide_repl_exercise()` |
+| `pyll read URL` | the files in a link | `decode_link()` |
+
+## Make links
+
+```bash
+pyll link analysis.py --run
+pyll link analysis.py --run --open              # and open it in your browser
+echo "print('hi')" | pyll link - --filename hi.py
+pyll project week-1                              # every file in the folder
+pyll project main.py helpers.py data/cars.csv    # these files
+pyll folder week-1 --pattern "lab_*.py"
+pyll exercise task.py answer.py --name mean-price
+```
+
+`folder` prints a line for each script, with its path, a tab and its link. `exercise` prints
+two lines, `exercise` and `solution`, each with a tab and its link. Both are easy to read
+into a spreadsheet or a script.
+
+These options work with every command that makes a link:
+
+| Option | Meaning |
+|---|---|
+| `--run` | run the code when the link opens (not on `exercise`, whose solution always runs) |
+| `--package NAME` | install a package from PyPI first; give it once for each package |
+| `--panels LIST` | the panels to show, such as `editor-terminal` |
+| `--base-url URL` | open the link in your own pyodidarian site |
+| `--open` | open the link in your browser too (not on `folder`) |
+
+`project` also takes `--base-dir`, the folder the files are named from. `folder` takes
+`--pattern` and `--recursive`.
+
+## Read a link
+
+```bash
+pyll read "$LINK"
+pyll read "$LINK" --write from-link
+pyll read "$LINK" --write from-link --overwrite
+```
+
+## Errors
+
+A mistake prints one line that starts with `pylivelink:` and exits with status 1:
+
+```bash
+pyll folder week-9
+```
+
+```{.text .message}
+pylivelink: week-9 is not a folder
+```

@@ -1,0 +1,95 @@
+---
+title: Get started
+description: A first link, a script, packages and panels.
+---
+
+```{python}
+#| include: false
+import os
+import tempfile
+from pathlib import Path
+
+os.chdir(tempfile.mkdtemp())
+Path("analysis.py").write_text(
+    "import numpy as np\n\nheights = np.array([150, 162, 171, 158])\nprint(heights.mean())\n",
+    encoding="utf-8",
+)
+```
+
+## Install
+
+```bash
+pip install pylivelink
+```
+
+## A first link
+
+`pyodide_repl_link()` takes Python code and returns a link. In a notebook the link shows as
+text you can click. Anywhere else, `print()` it or call `str()` on it for the address.
+
+```{python}
+import pylivelink as ll
+
+link = ll.pyodide_repl_link("print('Hello from Python')")
+link
+```
+
+The link opens an empty pyodidarian page with the code in its editor as `script.py`. The
+reader presses Run. With `autorun=True` the code runs as soon as the page opens:
+
+```{python}
+ll.pyodide_repl_link("print('Hello from Python')", autorun=True)
+```
+
+## Share a script
+
+Pass the path of a script in place of the code. The page names the file the way your folder
+does:
+
+```{python}
+ll.pyodide_repl_link("analysis.py", autorun=True)
+```
+
+`filename` names it something else. Line endings come out the same whichever computer made
+the link, so a script saved on Windows makes the same link as one saved on a Mac.
+
+## Packages
+
+Packages that come with Pyodide, such as numpy, pandas and matplotlib, install when the code
+imports them. Name any other package, and the page installs it from PyPI before the code runs:
+
+```{python}
+ll.pyodide_repl_link("import cowsay\ncowsay.cow('Moo')", packages="cowsay", autorun=True)
+```
+
+A package needs a pure Python wheel, or a wheel built for Pyodide, to install in the browser.
+
+## Panels
+
+The page has an editor, a terminal, a files panel, a plot panel and an environment panel.
+`panels` shows only the ones you name:
+
+```{python}
+ll.pyodide_repl_link("print(2 + 2)", panels=["editor", "terminal"], autorun=True)
+```
+
+## From a terminal
+
+The same links come from the `pyll` command, so you can make one without opening Python:
+
+```bash
+pyll link analysis.py --run
+pyll link analysis.py --run --open   # and open it in your browser
+```
+
+[Commands](commands.qmd) lists every option.
+
+## Your own site
+
+A link opens the empty REPL on pyodidarian's own site by default. If you have built a site
+with [pyodidarian](https://coatless-wasm.github.io/pyodidarian/), `base_url` opens the link
+there instead, next to the files and packages that site already has:
+
+```python
+ll.pyodide_repl_link("import mylib", base_url="https://you.github.io/course/")
+```

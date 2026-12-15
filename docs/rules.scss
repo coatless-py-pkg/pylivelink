@@ -1,0 +1,24 @@
+/*-- scss:rules --*/
+// Shared by the light and the dark theme.
+.hex-logo {
+  float: right;
+  width: 150px;
+  margin: 0 0 1rem 1.5rem;
+}
+
+// A link a cell made: "Open in pyodidarian", set apart from the code above it.
+.cell-output-display p a[href*="#code="],
+.cell-output-display li a[href*="#code="] {
+  font-weight: 600;
+  text-decoration-color: #F2B632;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+// A message as pylivelink prints it: ```{.text .message}
+pre.message {
+  border-left: 3px solid #F2B632;
+  border-radius: 0 4px 4px 0;
+  background: rgba(90, 160, 210, 0.12);
+  padding: 0.6rem 0.9rem;
+}

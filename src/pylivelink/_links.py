@@ -304,8 +304,7 @@ def shinylive_project(
     Args:
         files: As in `pyodide_repl_project`. One is ``app.py``, or ``app.R`` for R.
         engine: ``python`` or ``r``.
-        base_dir: The folder paths are named from. Defaults to the deepest folder that holds
-            them all.
+        base_dir: As in `pyodide_repl_project`.
         mode: As in `shinylive_py_link`.
         header: As in `shinylive_py_link`.
         base_url: As in `shinylive_py_link`.

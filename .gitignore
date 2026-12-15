@@ -3,3 +3,8 @@ __pycache__/
 dist/
 .pytest_cache/
 .ruff_cache/
+/docs/_site/
+/docs/.quarto/
+/docs/reference/
+/docs/objects.json
+/docs/_sidebar.yml

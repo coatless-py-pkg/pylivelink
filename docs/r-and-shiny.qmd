@@ -1,0 +1,58 @@
+---
+title: R and Shiny
+description: Links that open R code in webR, and Shiny apps in Shinylive.
+---
+
+pylivelink also makes the links its R companion,
+[livelink](https://r-pkg.thecoatlessprofessor.com/livelink/), makes, so a Python course can
+hand out an R example too.
+
+## R in webR
+
+`webr_repl_link()` opens R code in the [webR REPL](https://webr.r-wasm.org/latest/):
+
+```{python}
+import pylivelink as ll
+
+ll.webr_repl_link("plot(1:10)", autorun=True)
+```
+
+`version` picks the webR release, such as `"v0.6.0"`, and `base_url` opens the link in a
+[webrarian](https://coatless-wasm.github.io/webrarian/) site instead.
+`webr_repl_project()` puts several files in one link. `autorun` can name the files to run:
+
+```{python}
+ll.webr_repl_project(
+    {"main.R": "source('helpers.R')\nhello()", "helpers.R": "hello <- function() 'Hi'"},
+    autorun=["main.R"],
+)
+```
+
+webR puts every file in one folder and makes no others, so a name such as `data/cars.csv`
+raises an error. A webrarian site makes folders: name it in `base_url`.
+
+## Shiny in Shinylive
+
+`shinylive_py_link()` and `shinylive_r_link()` open an app in
+[Shinylive](https://shinylive.io). `mode="editor"` shows the code next to the app, and
+`mode="app"` shows the app alone:
+
+```{python}
+app = """
+from shiny import App, render, ui
+
+app_ui = ui.page_fluid(ui.input_slider("n", "N", 1, 100, 20), ui.output_text("twice"))
+
+def server(input, output, session):
+    @render.text
+    def twice():
+        return f"Twice N is {input.n() * 2}"
+
+app = App(app_ui, server)
+"""
+
+ll.shinylive_py_link(app, mode="app")
+```
+
+`shinylive_project()` sends an app of several files. One of them is `app.py`, or `app.R`
+with `engine="r"`.

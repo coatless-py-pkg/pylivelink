@@ -8,6 +8,9 @@ is the Python companion of the R package
 [livelink](https://r-pkg.thecoatlessprofessor.com/livelink/), and each reads the links
 the other makes.
 
+The [documentation](https://py-pkg.thecoatlessprofessor.com/pylivelink/) has a guide for
+each use and every function's reference.
+
 ## Installation
 
 ```sh
