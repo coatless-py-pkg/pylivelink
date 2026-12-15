@@ -6,6 +6,15 @@
   margin: 0 0 1rem 1.5rem;
 }
 
+// The code cell beside the logo narrows to fit, so its copy button stays inside it.
+p:has(> .hex-logo) + .cell .code-copy-outer-scaffold {
+  display: flow-root;
+
+  > div.sourceCode {
+    margin-top: 0;
+  }
+}
+
 // A link a cell made: "Open in pyodidarian", set apart from the code above it.
 .cell-output-display p a[href*="#code="],
 .cell-output-display li a[href*="#code="] {

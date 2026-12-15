@@ -7,7 +7,10 @@ website:
   description: Links that open Python code in the browser, with nothing to install.
   site-url: https://py-pkg.thecoatlessprofessor.com/pylivelink/
   repo-url: https://github.com/coatless-py-pkg/pylivelink
+  favicon: images/favicon.svg
   navbar:
+    logo: images/favicon.svg
+    logo-alt: pylivelink
     left:
       - text: Get started
         href: getting-started.qmd

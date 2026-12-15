@@ -1,4 +1,4 @@
-# pylivelink
+# pylivelink <a href="https://py-pkg.thecoatlessprofessor.com/pylivelink/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/coatless-py-pkg/pylivelink/main/docs/images/pylivelink-logo-dark-animated.svg"><img src="https://raw.githubusercontent.com/coatless-py-pkg/pylivelink/main/docs/images/pylivelink-logo-light-animated.svg" align="right" height="139" alt="pylivelink website"></picture></a>
 
 Turn Python, R or Shiny code into a link that opens and runs it in the browser. The
 person you send it to has nothing to install.

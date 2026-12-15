@@ -3,6 +3,7 @@ title: pylivelink
 subtitle: Python code in a link that runs in the browser
 ---
 
+![pylivelink logo](images/pylivelink-logo-light-animated.svg){.light-content .hex-logo}![pylivelink logo](images/pylivelink-logo-dark-animated.svg){.dark-content .hex-logo}
 pylivelink turns Python code, a script or a folder of files into a link. The code travels
 inside the link, after the `#`, the part of an address a browser never sends to a server.
 Whoever opens it gets your code in an editor, running in their own browser on
