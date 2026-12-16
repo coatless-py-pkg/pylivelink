@@ -11,6 +11,10 @@ other makes.
 The [documentation](https://py-pkg.thecoatlessprofessor.com/pylivelink/) has a guide for
 each use and every function's reference.
 
+You can learn a bit more about the package in the following video:
+
+[![Watch Send Python Code as a Link That Runs in the Browser on YouTube](https://img.youtube.com/vi/e5gpFuXs2pM/maxresdefault.jpg)](https://www.youtube.com/watch?v=e5gpFuXs2pM)
+
 ## Installation
 
 ```sh
