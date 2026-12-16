@@ -14,7 +14,7 @@ each use and every function's reference.
 ## Installation
 
 ```sh
-pip install git+https://github.com/coatless-py-pkg/pylivelink
+pip install pylivelink
 ```
 
 ## Python code
